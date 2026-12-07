@@ -5,7 +5,7 @@ import (
 	"unsafe"
 )
 
-// 基础数据类型示例
+// 基础数据类型示例演示
 func basicTypesDemo() {
 	fmt.Println("=== 基础数据类型示例 ===")
 

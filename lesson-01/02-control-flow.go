@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-// if/else演示
+// if/else演示示例
 func ifDemo() {
 	fmt.Println("\n=== if/else演示 ===")
 

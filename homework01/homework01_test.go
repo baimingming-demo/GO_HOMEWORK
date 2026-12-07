@@ -24,6 +24,7 @@ func recordResult(t *testing.T, name string) {
 	}
 }
 
+// 测试主函数
 func TestMain(m *testing.M) {
 	// Run tests
 	code := m.Run()
