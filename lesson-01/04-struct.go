@@ -2,8 +2,6 @@ package main
 
 import "fmt"
 
-//结构体学习
-
 // Person 定义结构体
 type Person struct {
 	Name string
