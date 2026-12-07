@@ -5,8 +5,6 @@ import (
 	"fmt"
 )
 
-//函数学习
-
 // 基本函数
 func add(a int, b int) int {
 	return a + b
