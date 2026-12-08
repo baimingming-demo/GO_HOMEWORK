@@ -3,6 +3,8 @@ package homework01
 import (
 	"fmt"
 	"os"
+	"reflect"
+	"sort"
 	"sync"
 	"testing"
 )
@@ -129,8 +131,27 @@ func TestIsPalindrome(t *testing.T) {
 }
 
 func IsValid(s string) bool {
-
-	return false
+	n := len(s)
+	if n%2 == 1 {
+		return false
+	}
+	m := map[byte]byte{
+		')': '(',
+		']': '[',
+		'}': '{',
+	}
+	stack := []byte{}
+	for i := 0; i < n; i++ {
+		if m[s[i]] > 0 {
+			if len(stack) == 0 || stack[len(stack)-1] != m[s[i]] {
+				return false
+			}
+			stack = stack[:len(stack)-1]
+		} else {
+			stack = append(stack, s[i])
+		}
+	}
+	return len(stack) == 0
 }
 
 func TestIsValid(t *testing.T) {
@@ -248,28 +269,40 @@ func TestIsValid(t *testing.T) {
 //		})
 //	}
 //}
-//
-//func TestTwoSum(t *testing.T) {
-//	defer recordResult(t, "TwoSum")
-//	tests := []struct {
-//		name   string
-//		nums   []int
-//		target int
-//		want   []int
-//	}{
-//		{"Example 1", []int{2, 7, 11, 15}, 9, []int{0, 1}},
-//		{"Example 2", []int{3, 2, 4}, 6, []int{1, 2}},
-//		{"Example 3", []int{3, 3}, 6, []int{0, 1}},
-//	}
-//	for _, tt := range tests {
-//		t.Run(tt.name, func(t *testing.T) {
-//			got := TwoSum(tt.nums, tt.target)
-//			sort.Ints(got) // Index order doesn't strictly matter for validity unless specified, but TwoSum usually implies indices.
-//			// Standard TwoSum can return in any order, so we sort to compare.
-//			sort.Ints(tt.want)
-//			if !reflect.DeepEqual(got, tt.want) {
-//				t.Errorf("TwoSum() = %v, want %v", got, tt.want)
-//			}
-//		})
-//	}
-//}
+
+func TwoSum(nums []int, target int) []int {
+	m := map[int]int{}
+	for i, x := range nums {
+		if p, ok := m[target-x]; ok {
+			return []int{i, p}
+		}
+		m[x] = i
+	}
+
+	return nil
+}
+
+func TestTwoSum(t *testing.T) {
+	defer recordResult(t, "TwoSum")
+	tests := []struct {
+		name   string
+		nums   []int
+		target int
+		want   []int
+	}{
+		{"Example 1", []int{2, 7, 11, 15}, 9, []int{0, 1}},
+		{"Example 2", []int{3, 2, 4}, 6, []int{1, 2}},
+		{"Example 3", []int{3, 3}, 6, []int{0, 1}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := TwoSum(tt.nums, tt.target)
+			sort.Ints(got) // Index order doesn't strictly matter for validity unless specified, but TwoSum usually implies indices.
+			// Standard TwoSum can return in any order, so we sort to compare.
+			sort.Ints(tt.want)
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("TwoSum() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

@@ -40,8 +40,27 @@ func IsPalindrome1(x int) bool {
 // IsValid 3. 有效的括号
 // 给定一个只包括 '(', ')', '{', '}', '[', ']' 的字符串，判断字符串是否有效
 func IsValid1(s string) bool {
-	// TODO: implement
-	return false
+	n := len(s)
+	if n%2 == 1 {
+		return false
+	}
+	m := map[byte]byte{
+		')': '(',
+		']': '[',
+		'}': '{',
+	}
+	stack := []byte{}
+	for i := 0; i < n; i++ {
+		if m[s[i]] > 0 {
+			if len(stack) == 0 || stack[len(stack)-1] != m[s[i]] {
+				return false
+			}
+			stack = stack[:len(stack)-1]
+		} else {
+			stack = append(stack, s[i])
+		}
+	}
+	return len(stack) == 0
 }
 
 // LongestCommonPrefix 4. 最长公共前缀
@@ -76,7 +95,13 @@ func Merge(intervals [][]int) [][]int {
 
 // TwoSum 8. 两数之和
 // 给定一个整数数组 nums 和一个目标值 target，请你在该数组中找出和为目标值的那两个整数
-func TwoSum(nums []int, target int) []int {
-	// TODO: implement
+func TwoSum1(nums []int, target int) []int {
+	m := map[int]int{}
+	for i, x := range nums {
+		if p, ok := m[target-x]; ok {
+			return []int{i, p}
+		}
+		m[x] = i
+	}
 	return nil
 }
