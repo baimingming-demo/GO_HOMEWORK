@@ -134,6 +134,10 @@ func arrayDemo() {
 	fmt.Println(arr[1])
 	fmt.Println(arr[2])
 
+	for i := range arr {
+		fmt.Println(i)
+	}
+
 	//自动推断长度
 	arr2 := [...]int{1, 2, 3}
 	fmt.Printf("自动长度: %v, 长度: %d\n", arr2, len(arr2))
@@ -281,11 +285,11 @@ func pointerPass(i *int) {
 
 func main() {
 	//basicTypesDemo()
-	//arrayDemo()
+	arrayDemo()
 	//sliceDemo()
 	//mapDemo()
 	//pointerDemo()
-	demostrateSliceGrowth()
+	//demostrateSliceGrowth()
 }
 
 // 示例切片扩容

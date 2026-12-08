@@ -1,22 +1,45 @@
 package homework01
 
+import "fmt"
+
 // SingleNumber 作业1. 只出现一次的数字
 // 给定一个非空整数数组，除了某个元素只出现一次以外，其余每个元素均出现两次。找出那个只出现了一次的元素。
-func SingleNumber(nums []int) int {
-	// TODO: implement
+func SingleNumber1(nums []int) int {
+	m := make(map[int]int)
+	for i := range nums {
+		_, ok := m[nums[i]]
+		if ok {
+			m[nums[i]]++
+		} else {
+			m[nums[i]] = 1
+		}
+	}
+	fmt.Println(m)
+	for k, v := range m {
+		if v == 1 {
+			return k
+		}
+	}
 	return 0
 }
 
 // IsPalindrome 2. 回文数
 // 判断一个整数是否是回文数
-func IsPalindrome(x int) bool {
-	// TODO: implement
-	return false
+func IsPalindrome1(x int) bool {
+	if x < 0 || (x%10 == 0 && x != 0) {
+		return false
+	}
+	y := 0
+	for x > y {
+		y = y*10 + x%10
+		x /= 10
+	}
+	return x == y || x == y/10
 }
 
 // IsValid 3. 有效的括号
 // 给定一个只包括 '(', ')', '{', '}', '[', ']' 的字符串，判断字符串是否有效
-func IsValid(s string) bool {
+func IsValid1(s string) bool {
 	// TODO: implement
 	return false
 }
