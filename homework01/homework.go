@@ -69,18 +69,18 @@ func IsValid(s string) bool {
 // LongestCommonPrefix 4. 最长公共前缀
 // 查找字符串数组中的最长公共前缀
 func LongestCommonPrefix(strs []string) string {
-	if len(strs) == 1 {
-		return strs[0]
+	if len(strs) == 0 {
+		return ""
 	}
 	s0 := strs[0]
-	for j, c := range s0 {
+	for j := 0; j < len(s0); j++ {
 		for _, str := range strs {
-			if j == len(str) || str[j] != byte(c) {
+			if j >= len(str) || str[j] != s0[j] {
 				return s0[:j]
 			}
 		}
 	}
-	return ""
+	return s0
 }
 
 // PlusOne 5. 加一
@@ -89,6 +89,7 @@ func PlusOne(digits []int) []int {
 	for i, d := range slices.Backward(digits) {
 		if d < 9 {
 			digits[i]++
+			return digits
 		}
 		digits[i] = 0
 	}

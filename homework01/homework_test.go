@@ -176,19 +176,19 @@ func TestIsValid(t *testing.T) {
 	}
 }
 
-//func LongestCommonPrefix(strs []string) string {
-//	if len(strs) == 1 {
-//		return strs[0]
+//func LongestCommonPrefix1(strs []string) string {
+//	if len(strs) == 0 {
+//		return ""
 //	}
 //	s0 := strs[0]
-//	for j, c := range s0 {
+//	for j := 0; j < len(s0); j++ {
 //		for _, str := range strs {
-//			if j == len(str) || str[j] != byte(c) {
+//			if j >= len(str) || str[j] != s0[j] {
 //				return s0[:j]
 //			}
 //		}
 //	}
-//	return ""
+//	return s0
 //}
 
 func TestLongestCommonPrefix(t *testing.T) {

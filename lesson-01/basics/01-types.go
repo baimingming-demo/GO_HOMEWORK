@@ -280,7 +280,7 @@ func pointerPass(i *int) {
 	fmt.Printf("函数内接收到的地址: %p\n", i)
 	fmt.Printf("函数内接收到的值: %d\n", *i)
 	*i = 100
-	fmt.Printf("函数内修改后: %d\n", i)
+	fmt.Printf("函数内修改后: %d\n", *i)
 }
 
 func main() {
