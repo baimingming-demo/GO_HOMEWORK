@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 	"reflect"
-	"slices"
 	"sort"
 	"sync"
 	"testing"
@@ -52,24 +51,24 @@ func TestMain(m *testing.M) {
 	os.Exit(code)
 }
 
-func SingleNumber(nums []int) int {
-	m := make(map[int]int)
-	for i := range nums {
-		_, ok := m[nums[i]]
-		if ok {
-			m[nums[i]]++
-		} else {
-			m[nums[i]] = 1
-		}
-	}
-	fmt.Println(m)
-	for k, v := range m {
-		if v == 1 {
-			return k
-		}
-	}
-	return 0
-}
+//func SingleNumber(nums []int) int {
+//	m := make(map[int]int)
+//	for i := range nums {
+//		_, ok := m[nums[i]]
+//		if ok {
+//			m[nums[i]]++
+//		} else {
+//			m[nums[i]] = 1
+//		}
+//	}
+//	fmt.Println(m)
+//	for k, v := range m {
+//		if v == 1 {
+//			return k
+//		}
+//	}
+//	return 0
+//}
 
 func TestSingleNumber(t *testing.T) {
 	defer recordResult(t, "SingleNumber")
@@ -91,23 +90,23 @@ func TestSingleNumber(t *testing.T) {
 	}
 }
 
-func IsPalindrome(x int) bool {
-	// 小于0一定不为回文数
-	if x < 0 {
-		return false
-	}
-	//反转数字，如果反转后与之前相等则是回文数
-	cur := 0
-	num := x
-	for {
-		if num == 0 {
-			break
-		}
-		cur = cur*10 + num%10
-		num = num / 10
-	}
-	return cur == x
-}
+//func IsPalindrome(x int) bool {
+//	// 小于0一定不为回文数
+//	if x < 0 {
+//		return false
+//	}
+//	//反转数字，如果反转后与之前相等则是回文数
+//	cur := 0
+//	num := x
+//	for {
+//		if num == 0 {
+//			break
+//		}
+//		cur = cur*10 + num%10
+//		num = num / 10
+//	}
+//	return cur == x
+//}
 
 func TestIsPalindrome(t *testing.T) {
 	defer recordResult(t, "IsPalindrome")
@@ -131,29 +130,29 @@ func TestIsPalindrome(t *testing.T) {
 	}
 }
 
-func IsValid(s string) bool {
-	n := len(s)
-	if n%2 == 1 {
-		return false
-	}
-	m := map[byte]byte{
-		')': '(',
-		']': '[',
-		'}': '{',
-	}
-	stack := []byte{}
-	for i := 0; i < n; i++ {
-		if m[s[i]] > 0 {
-			if len(stack) == 0 || stack[len(stack)-1] != m[s[i]] {
-				return false
-			}
-			stack = stack[:len(stack)-1]
-		} else {
-			stack = append(stack, s[i])
-		}
-	}
-	return len(stack) == 0
-}
+//func IsValid(s string) bool {
+//	n := len(s)
+//	if n%2 == 1 {
+//		return false
+//	}
+//	m := map[byte]byte{
+//		')': '(',
+//		']': '[',
+//		'}': '{',
+//	}
+//	stack := []byte{}
+//	for i := 0; i < n; i++ {
+//		if m[s[i]] > 0 {
+//			if len(stack) == 0 || stack[len(stack)-1] != m[s[i]] {
+//				return false
+//			}
+//			stack = stack[:len(stack)-1]
+//		} else {
+//			stack = append(stack, s[i])
+//		}
+//	}
+//	return len(stack) == 0
+//}
 
 func TestIsValid(t *testing.T) {
 	defer recordResult(t, "IsValid")
@@ -177,20 +176,20 @@ func TestIsValid(t *testing.T) {
 	}
 }
 
-func LongestCommonPrefix(strs []string) string {
-	if len(strs) == 1 {
-		return strs[0]
-	}
-	s0 := strs[0]
-	for j, c := range s0 {
-		for _, str := range strs {
-			if j == len(str) || str[j] != byte(c) {
-				return s0[:j]
-			}
-		}
-	}
-	return ""
-}
+//func LongestCommonPrefix(strs []string) string {
+//	if len(strs) == 1 {
+//		return strs[0]
+//	}
+//	s0 := strs[0]
+//	for j, c := range s0 {
+//		for _, str := range strs {
+//			if j == len(str) || str[j] != byte(c) {
+//				return s0[:j]
+//			}
+//		}
+//	}
+//	return ""
+//}
 
 func TestLongestCommonPrefix(t *testing.T) {
 	defer recordResult(t, "LongestCommonPrefix")
@@ -212,18 +211,18 @@ func TestLongestCommonPrefix(t *testing.T) {
 	}
 }
 
-func PlusOne(digits []int) []int {
-	for i, d := range slices.Backward(digits) {
-		if d < 9 {
-			digits[i]++
-			return digits
-		}
-		digits[i] = 0
-	}
-	digits = append(digits, 0)
-	digits[0] = 1
-	return digits
-}
+//func PlusOne(digits []int) []int {
+//	for i, d := range slices.Backward(digits) {
+//		if d < 9 {
+//			digits[i]++
+//			return digits
+//		}
+//		digits[i] = 0
+//	}
+//	digits = append(digits, 0)
+//	digits[0] = 1
+//	return digits
+//}
 
 func TestPlusOne(t *testing.T) {
 	defer recordResult(t, "PlusOne")
@@ -246,16 +245,16 @@ func TestPlusOne(t *testing.T) {
 	}
 }
 
-func RemoveDuplicates(nums []int) int {
-	i := 1
-	for j := 1; j < len(nums); j++ {
-		if nums[j] != nums[j-1] {
-			nums[i] = nums[j]
-			i++
-		}
-	}
-	return i
-}
+//func RemoveDuplicates(nums []int) int {
+//	i := 1
+//	for j := 1; j < len(nums); j++ {
+//		if nums[j] != nums[j-1] {
+//			nums[i] = nums[j]
+//			i++
+//		}
+//	}
+//	return i
+//}
 
 func TestRemoveDuplicates(t *testing.T) {
 	defer recordResult(t, "RemoveDuplicates")
@@ -284,34 +283,34 @@ func TestRemoveDuplicates(t *testing.T) {
 	}
 }
 
-func Merge(intervals [][]int) [][]int {
-	ans := [][]int{}
-	mx := 0
-	for _, p := range intervals {
-		mx = max(mx, p[1])
-	}
-
-	diff := make([]int, mx*2+2)
-	for _, p := range intervals {
-		diff[p[0]*2]++
-		diff[p[1]*2+1]--
-	}
-
-	sumD := 0
-	start := -1
-	for i, d := range diff {
-		sumD += d
-		if sumD > 0 {
-			if start < 0 {
-				start = i
-			}
-		} else if start >= 0 {
-			ans = append(ans, []int{start / 2, i / 2})
-			start = -1
-		}
-	}
-	return ans
-}
+//func Merge(intervals [][]int) [][]int {
+//	ans := [][]int{}
+//	mx := 0
+//	for _, p := range intervals {
+//		mx = max(mx, p[1])
+//	}
+//
+//	diff := make([]int, mx*2+2)
+//	for _, p := range intervals {
+//		diff[p[0]*2]++
+//		diff[p[1]*2+1]--
+//	}
+//
+//	sumD := 0
+//	start := -1
+//	for i, d := range diff {
+//		sumD += d
+//		if sumD > 0 {
+//			if start < 0 {
+//				start = i
+//			}
+//		} else if start >= 0 {
+//			ans = append(ans, []int{start / 2, i / 2})
+//			start = -1
+//		}
+//	}
+//	return ans
+//}
 
 func TestMerge(t *testing.T) {
 	defer recordResult(t, "Merge")
@@ -339,17 +338,17 @@ func TestMerge(t *testing.T) {
 	}
 }
 
-func TwoSum(nums []int, target int) []int {
-	m := map[int]int{}
-	for i, x := range nums {
-		if p, ok := m[target-x]; ok {
-			return []int{i, p}
-		}
-		m[x] = i
-	}
-
-	return nil
-}
+//func TwoSum(nums []int, target int) []int {
+//	m := map[int]int{}
+//	for i, x := range nums {
+//		if p, ok := m[target-x]; ok {
+//			return []int{i, p}
+//		}
+//		m[x] = i
+//	}
+//
+//	return nil
+//}
 
 func TestTwoSum(t *testing.T) {
 	defer recordResult(t, "TwoSum")
