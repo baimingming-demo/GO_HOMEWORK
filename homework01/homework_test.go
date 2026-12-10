@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"reflect"
+	"slices"
 	"sort"
 	"sync"
 	"testing"
@@ -176,99 +177,167 @@ func TestIsValid(t *testing.T) {
 	}
 }
 
-//func TestLongestCommonPrefix(t *testing.T) {
-//	defer recordResult(t, "LongestCommonPrefix")
-//	tests := []struct {
-//		name string
-//		strs []string
-//		want string
-//	}{
-//		{"Example 1", []string{"flower", "flow", "flight"}, "fl"},
-//		{"Example 2", []string{"dog", "racecar", "car"}, ""},
-//		{"Example 3", []string{"a"}, "a"},
-//	}
-//	for _, tt := range tests {
-//		t.Run(tt.name, func(t *testing.T) {
-//			if got := LongestCommonPrefix(tt.strs); got != tt.want {
-//				t.Errorf("LongestCommonPrefix() = %v, want %v", got, tt.want)
-//			}
-//		})
-//	}
-//}
-//
-//func TestPlusOne(t *testing.T) {
-//	defer recordResult(t, "PlusOne")
-//	tests := []struct {
-//		name   string
-//		digits []int
-//		want   []int
-//	}{
-//		{"Example 1", []int{1, 2, 3}, []int{1, 2, 4}},
-//		{"Example 2", []int{4, 3, 2, 1}, []int{4, 3, 2, 2}},
-//		{"Example 3", []int{0}, []int{1}},
-//		{"Example 4", []int{9}, []int{1, 0}},
-//	}
-//	for _, tt := range tests {
-//		t.Run(tt.name, func(t *testing.T) {
-//			if got := PlusOne(tt.digits); !reflect.DeepEqual(got, tt.want) {
-//				t.Errorf("PlusOne() = %v, want %v", got, tt.want)
-//			}
-//		})
-//	}
-//}
-//
-//func TestRemoveDuplicates(t *testing.T) {
-//	defer recordResult(t, "RemoveDuplicates")
-//	tests := []struct {
-//		name         string
-//		nums         []int
-//		want         int
-//		expectedNums []int
-//	}{
-//		{"Example 1", []int{1, 1, 2}, 2, []int{1, 2}},
-//		{"Example 2", []int{0, 0, 1, 1, 1, 2, 2, 3, 3, 4}, 5, []int{0, 1, 2, 3, 4}},
-//	}
-//	for _, tt := range tests {
-//		t.Run(tt.name, func(t *testing.T) {
-//			// Make a copy since modification is in-place
-//			numsCopy := make([]int, len(tt.nums))
-//			copy(numsCopy, tt.nums)
-//			got := RemoveDuplicates(numsCopy)
-//			if got != tt.want {
-//				t.Errorf("RemoveDuplicates() = %v, want %v", got, tt.want)
-//			}
-//			if !reflect.DeepEqual(numsCopy[:got], tt.expectedNums) {
-//				t.Errorf("RemoveDuplicates() array content = %v, want %v", numsCopy[:got], tt.expectedNums)
-//			}
-//		})
-//	}
-//}
-//
-//func TestMerge(t *testing.T) {
-//	defer recordResult(t, "Merge")
-//	tests := []struct {
-//		name      string
-//		intervals [][]int
-//		want      [][]int
-//	}{
-//		{"Example 1", [][]int{{1, 3}, {2, 6}, {8, 10}, {15, 18}}, [][]int{{1, 6}, {8, 10}, {15, 18}}},
-//		{"Example 2", [][]int{{1, 4}, {4, 5}}, [][]int{{1, 5}}},
-//	}
-//	for _, tt := range tests {
-//		t.Run(tt.name, func(t *testing.T) {
-//			got := Merge(tt.intervals)
-//			// Sort result to ensure order doesn't affect correctness if logic varies,
-//			// though standard merge intervals usually returns sorted.
-//			// Let's assume standard behavior: sorted by start time.
-//			sort.Slice(got, func(i, j int) bool {
-//				return got[i][0] < got[j][0]
-//			})
-//			if !reflect.DeepEqual(got, tt.want) {
-//				t.Errorf("Merge() = %v, want %v", got, tt.want)
-//			}
-//		})
-//	}
-//}
+func LongestCommonPrefix(strs []string) string {
+	if len(strs) == 1 {
+		return strs[0]
+	}
+	s0 := strs[0]
+	for j, c := range s0 {
+		for _, str := range strs {
+			if j == len(str) || str[j] != byte(c) {
+				return s0[:j]
+			}
+		}
+	}
+	return ""
+}
+
+func TestLongestCommonPrefix(t *testing.T) {
+	defer recordResult(t, "LongestCommonPrefix")
+	tests := []struct {
+		name string
+		strs []string
+		want string
+	}{
+		{"Example 1", []string{"flower", "flow", "flight"}, "fl"},
+		{"Example 2", []string{"dog", "racecar", "car"}, ""},
+		{"Example 3", []string{"a"}, "a"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := LongestCommonPrefix(tt.strs); got != tt.want {
+				t.Errorf("LongestCommonPrefix() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func PlusOne(digits []int) []int {
+	for i, d := range slices.Backward(digits) {
+		if d < 9 {
+			digits[i]++
+			return digits
+		}
+		digits[i] = 0
+	}
+	digits = append(digits, 0)
+	digits[0] = 1
+	return digits
+}
+
+func TestPlusOne(t *testing.T) {
+	defer recordResult(t, "PlusOne")
+	tests := []struct {
+		name   string
+		digits []int
+		want   []int
+	}{
+		{"Example 1", []int{1, 2, 3}, []int{1, 2, 4}},
+		{"Example 2", []int{4, 3, 2, 1}, []int{4, 3, 2, 2}},
+		{"Example 3", []int{0}, []int{1}},
+		{"Example 4", []int{9}, []int{1, 0}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := PlusOne(tt.digits); !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("PlusOne() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func RemoveDuplicates(nums []int) int {
+	i := 1
+	for j := 1; j < len(nums); j++ {
+		if nums[j] != nums[j-1] {
+			nums[i] = nums[j]
+			i++
+		}
+	}
+	return i
+}
+
+func TestRemoveDuplicates(t *testing.T) {
+	defer recordResult(t, "RemoveDuplicates")
+	tests := []struct {
+		name         string
+		nums         []int
+		want         int
+		expectedNums []int
+	}{
+		{"Example 1", []int{1, 1, 2}, 2, []int{1, 2}},
+		{"Example 2", []int{0, 0, 1, 1, 1, 2, 2, 3, 3, 4}, 5, []int{0, 1, 2, 3, 4}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			// Make a copy since modification is in-place
+			numsCopy := make([]int, len(tt.nums))
+			copy(numsCopy, tt.nums)
+			got := RemoveDuplicates(numsCopy)
+			if got != tt.want {
+				t.Errorf("RemoveDuplicates() = %v, want %v", got, tt.want)
+			}
+			if !reflect.DeepEqual(numsCopy[:got], tt.expectedNums) {
+				t.Errorf("RemoveDuplicates() array content = %v, want %v", numsCopy[:got], tt.expectedNums)
+			}
+		})
+	}
+}
+
+func Merge(intervals [][]int) [][]int {
+	ans := [][]int{}
+	mx := 0
+	for _, p := range intervals {
+		mx = max(mx, p[1])
+	}
+
+	diff := make([]int, mx*2+2)
+	for _, p := range intervals {
+		diff[p[0]*2]++
+		diff[p[1]*2+1]--
+	}
+
+	sumD := 0
+	start := -1
+	for i, d := range diff {
+		sumD += d
+		if sumD > 0 {
+			if start < 0 {
+				start = i
+			}
+		} else if start >= 0 {
+			ans = append(ans, []int{start / 2, i / 2})
+			start = -1
+		}
+	}
+	return ans
+}
+
+func TestMerge(t *testing.T) {
+	defer recordResult(t, "Merge")
+	tests := []struct {
+		name      string
+		intervals [][]int
+		want      [][]int
+	}{
+		{"Example 1", [][]int{{1, 3}, {2, 6}, {8, 10}, {15, 18}}, [][]int{{1, 6}, {8, 10}, {15, 18}}},
+		{"Example 2", [][]int{{1, 4}, {4, 5}}, [][]int{{1, 5}}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := Merge(tt.intervals)
+			// Sort result to ensure order doesn't affect correctness if logic varies,
+			// though standard merge intervals usually returns sorted.
+			// Let's assume standard behavior: sorted by start time.
+			sort.Slice(got, func(i, j int) bool {
+				return got[i][0] < got[j][0]
+			})
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("Merge() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
 
 func TwoSum(nums []int, target int) []int {
 	m := map[int]int{}

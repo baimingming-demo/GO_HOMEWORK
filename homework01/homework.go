@@ -1,6 +1,9 @@
 package homework01
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 // SingleNumber 作业1. 只出现一次的数字
 // 给定一个非空整数数组，除了某个元素只出现一次以外，其余每个元素均出现两次。找出那个只出现了一次的元素。
@@ -65,32 +68,79 @@ func IsValid1(s string) bool {
 
 // LongestCommonPrefix 4. 最长公共前缀
 // 查找字符串数组中的最长公共前缀
-func LongestCommonPrefix(strs []string) string {
-	// TODO: implement
+func LongestCommonPrefix1(strs []string) string {
+	if len(strs) == 1 {
+		return strs[0]
+	}
+	s0 := strs[0]
+	for j, c := range s0 {
+		for _, str := range strs {
+			if j == len(str) || str[j] != byte(c) {
+				return s0[:j]
+			}
+		}
+	}
 	return ""
 }
 
 // PlusOne 5. 加一
 // 给定一个由整数组成的非空数组所表示的非负整数，在该数的基础上加一
-func PlusOne(digits []int) []int {
-	// TODO: implement
-	return nil
+func PlusOne1(digits []int) []int {
+	for i, d := range slices.Backward(digits) {
+		if d < 9 {
+			digits[i]++
+		}
+		digits[i] = 0
+	}
+	digits = append(digits, 0)
+	digits[0] = 1
+	return digits
 }
 
 // RemoveDuplicates 6. 删除有序数组中的重复项
 // 给你一个有序数组 nums ，请你原地删除重复出现的元素，使每个元素只出现一次，返回删除后数组的新长度。
 // 不要使用额外的数组空间，你必须在原地修改输入数组并在使用 O(1) 额外空间的条件下完成。
-func RemoveDuplicates(nums []int) int {
-	// TODO: implement
-	return 0
+func RemoveDuplicates1(nums []int) int {
+	i := 1
+	for j := 1; j < len(nums); j++ {
+		if nums[j] != nums[j-1] {
+			nums[i] = nums[j]
+			i++
+		}
+	}
+	return i
 }
 
 // Merge 7. 合并区间
 // 以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。
 // 请你合并所有重叠的区间，并返回一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。
-func Merge(intervals [][]int) [][]int {
-	// TODO: implement
-	return nil
+func Merge1(intervals [][]int) [][]int {
+	ans := [][]int{}
+	mx := 0
+	for _, p := range intervals {
+		mx = max(mx, p[1])
+	}
+
+	diff := make([]int, mx*2+2)
+	for _, p := range intervals {
+		diff[p[0]*2]++
+		diff[p[1]*2+1]--
+	}
+
+	sumD := 0
+	start := -1
+	for i, d := range diff {
+		sumD += d
+		if sumD > 0 {
+			if start < 0 {
+				start = i
+			}
+		} else if start >= 0 {
+			ans = append(ans, []int{start / 2, i / 2})
+			start = -1
+		}
+	}
+	return ans
 }
 
 // TwoSum 8. 两数之和
