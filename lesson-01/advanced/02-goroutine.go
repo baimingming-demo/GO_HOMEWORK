@@ -373,22 +373,22 @@ func contextCancelDemo() {
 
 func main() {
 	// 基础Goroutine示例
-	// basicGoroutine()
-	// waitGroupDemo()
+	basicGoroutine()
+	waitGroupDemo()
 
 	// Channel通信示例
-	// channelDemo()
-	// bufferedChannelDemo()
-	// bufferedChannelDemoNew()
+	channelDemo()
+	bufferedChannelDemo()
+	bufferedChannelDemoNew()
 
 	// Select语句示例
-	// selectDemo()
-	// timeoutDemo()
-	// nonBlockingDemo()
-	// loopSelectDemo()
-	// quitChannelDemo()
-	// closedChannelDemo()
-	// fairnessDemo()
+	selectDemo()
+	timeoutDemo()
+	nonBlockingDemo()
+	loopSelectDemo()
+	quitChannelDemo()
+	closedChannelDemo()
+	fairnessDemo()
 
 	// Context基础示例
 	contextWithSelectDemo()
