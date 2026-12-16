@@ -39,7 +39,7 @@ func task03() {
 
 	go func() {
 		defer wg.Done()
-		go printOdd()
+		printOdd()
 	}()
 	wg.Wait()
 	fmt.Println()
