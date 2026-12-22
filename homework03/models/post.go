@@ -19,14 +19,23 @@ type Post struct {
 	Comments []Comment `gorm:"foreignKey:PostID"`
 }
 
-type PostCommentCount struct {
-	Post
-	CommentCount int64 `gorm:"column:comment_count"`
-}
-
 // AfterCreate AfterCreate：文章创建成功后，更新用户文章数量
 func (p *Post) AfterCreate(tx *gorm.DB) error {
 	return tx.Model(&User{}).
 		Where("id = ?", p.UserID).
 		UpdateColumn("post_count", gorm.Expr("post_count + ?", 1)).Error
+}
+
+func (p *Post) AfterDelete(tx *gorm.DB) error {
+	if p.UserID == 0 {
+		return nil
+	}
+
+	return tx.Model(&User{}).
+		Where("id = ?", p.UserID).
+		Where("post_count > 0").
+		UpdateColumn(
+			"post_count",
+			gorm.Expr("post_count - ?", 1),
+		).Error
 }
