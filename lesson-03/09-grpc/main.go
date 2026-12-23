@@ -8,7 +8,7 @@ import (
 
 func main() {
 	mode := flag.String("mode", "server", "运行模式: server或client")
-	addr := flag.String("addr", "50051", "服务器地址 (server模式) 或连接地址 (client模式)")
+	addr := flag.String("addr", ":50051", "服务器地址 (server模式) 或连接地址 (client模式)")
 	flag.Parse()
 
 	switch *mode {
