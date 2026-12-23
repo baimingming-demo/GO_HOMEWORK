@@ -28,11 +28,6 @@ func main() {
 
 	// 4. 程序执行完成
 	fmt.Println("\nHomework03 executed successfully!")
-
-	err := Run(db)
-	if err != nil {
-		log.Printf("homework03 execution failed: %v", err)
-	}
 }
 
 func SeedUser(db *gorm.DB) (models.User, error) {
